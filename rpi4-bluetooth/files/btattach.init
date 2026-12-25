@@ -1,0 +1,36 @@
+#!/bin/sh /etc/rc.common
+
+START=85
+STOP=15
+USE_PROCD=1
+
+find_bt_uart() {
+	# Check dmesg for PL011 UARTs (e.g., ttyAMA1 on Pi 4B when ttyS0 is console)
+	local dev
+	dev=$(dmesg | grep -oE 'ttyAMA[0-9]+' | tail -n 1)
+	if [ -n "$dev" ] && [ -c "/dev/$dev" ]; then
+		echo "/dev/$dev"
+		return
+	fi
+
+	# Fallback check in sysfs
+	for p in /sys/devices/platform/soc/*.serial/tty/ttyAMA*; do
+		if [ -e "$p" ]; then
+			echo "/dev/$(basename "$p")"
+			return
+		fi
+	done
+
+	# Default fallback
+	echo "/dev/ttyAMA1"
+}
+
+start_service() {
+	local uart_dev
+	uart_dev=$(find_bt_uart)
+
+	procd_open_instance
+	procd_set_param command /usr/bin/btattach -B "$uart_dev" -P bcm -S 3000000
+	procd_set_param respawn 3600 5 5
+	procd_close_instance
+}

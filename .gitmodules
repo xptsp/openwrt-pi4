@@ -1,0 +1,9 @@
+[submodule "expect"]
+	path = expect
+	url = https://github.com/xptsp/openwrt-expect
+[submodule "bluez-alsa"]
+	path = bluez-alsa
+	url = https://github.com/sbwml/package_new_bluez-alsa
+[submodule "luci-app-bluetooth"]
+	path = luci-app-bluetooth
+	url = https://github.com/sbwml/luci-app-bluetooth
