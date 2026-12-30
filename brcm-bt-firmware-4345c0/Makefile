@@ -2,10 +2,10 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=brcm-bt-firmware-4345c0
 PKG_VERSION:=1.2.13
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=BCM4345C0.hcd
-PKG_SOURCE_URL:=https://github.com/RPi-Distro/bluez-firmware/tree/pios/trixie/debian/firmware/broadcom
+PKG_SOURCE_URL:=https://github.com/RPi-Distro/bluez-firmware/raw/refs/heads/pios/trixie/debian/firmware/broadcom/
 PKG_HASH:=skip
 
 PKG_LICENSE:=Proprietary
