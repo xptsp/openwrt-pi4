@@ -6,4 +6,5 @@
 	url = https://github.com/sbwml/package_new_bluez-alsa
 [submodule "luci-app-bluetooth"]
 	path = luci-app-bluetooth
-	url = https://github.com/sbwml/luci-app-bluetooth
+	url = https://github.com/Aethersailor/luci-app-bluetooth
+	branch = fix/bluetooth-rpc-timeout
